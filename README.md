@@ -1,16 +1,35 @@
-# Lume Casa
+# Luperfumes
 
-Site estático de loja de perfumaria de ambiente, criado a partir de um catálogo inicial com 243 produtos.
+Monorepo de e-commerce para perfumaria.
 
-## Arquivos
+```txt
+luperfumes/
+├── frontend/  # Next.js 15 App Router, pronto para Vercel
+├── backend/   # Fastify API com Supabase service role, webhooks e frete
+└── supabase/  # schema SQL com RLS
+```
 
-- `index.html`: estrutura da loja
-- `styles.css`: visual responsivo
-- `app.js`: busca, filtros, modal de produto e carrinho demonstrativo
-- `products.js`: catálogo inicial de produtos
+## Rodar localmente
 
-## Como abrir
+```bash
+npm install
+cp .env.example frontend/.env.local
+cp .env.example backend/.env
+npm run dev:frontend
+npm run dev:backend
+```
 
-Abra `index.html` no navegador ou publique a pasta em qualquer hospedagem estática.
+Sem Supabase configurado, o frontend usa os 243 produtos de seed. Em produção, configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` no frontend. A service role fica apenas no backend.
 
-Para GitHub Pages, use a branch `main` e a pasta raiz do repositório.
+## Segurança
+
+- Browser usa somente anon key do Supabase.
+- Tabelas têm RLS no schema em `supabase/migrations`.
+- Backend usa `SUPABASE_SERVICE_ROLE_KEY` apenas no servidor.
+- Webhook de pagamento valida assinatura.
+- Endpoints admin exigem JWT válido e role autorizada.
+
+## Deploy
+
+- `frontend/`: Vercel.
+- `backend/`: Vercel Functions, Railway ou qualquer Node host.

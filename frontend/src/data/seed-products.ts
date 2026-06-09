@@ -1,4 +1,6 @@
-window.PRODUCTS = [
+import type { Product } from "@/types/product";
+
+export const seedProducts = [
   {
     "id": "249365127",
     "number": 1,
@@ -3887,4 +3889,4 @@ window.PRODUCTS = [
     "size": "Outro",
     "aroma": "Assinatura"
   }
-];
+] satisfies Product[];
